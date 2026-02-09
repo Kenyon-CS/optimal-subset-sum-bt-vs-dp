@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <chrono>
 
-using clock_t = std::chrono::steady_clock;
+using bench_clock = std::chrono::steady_clock;
 
 namespace {
 
@@ -15,14 +15,14 @@ void dfs(const std::vector<Item>& items,
          std::vector<int>& current,
          std::vector<int>& best,
          int& best_k,
-         const clock_t::time_point& t0,
+         const bench_clock::time_point& t0,
          std::int64_t timeout_ms,
          bool& timed_out) {
 
     if (timed_out) return;
 
     if (timeout_ms > 0) {
-        auto now = clock_t::now();
+        auto now = bench_clock::now();
         auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - t0).count();
         if (elapsed_ms > timeout_ms) { timed_out = true; return; }
     }
@@ -70,7 +70,7 @@ Solution BacktrackingSolver::solve(const std::vector<int>& a, int target, std::i
     int best_k = (int)items.size() + 1;
 
     bool timed_out = false;
-    auto t0 = clock_t::now();
+    auto t0 = bench_clock::now();
 
     dfs(items, suffix_sum, 0, target, current, best, best_k, t0, timeout_ms, timed_out);
 

@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-using clock_t = std::chrono::steady_clock;
+using bench_clock = std::chrono::steady_clock;
 
 static void usage(const char* prog) {
     std::cerr
@@ -90,15 +90,17 @@ int main(int argc, char** argv) {
     for (int t = 0; t < tests; t++) {
         int target = dist_target(rng);
 
-        auto d0 = clock_t::now();
+        auto d0 = bench_clock::now();
+        
         Solution sdp = dp.solve(a, target);
-        auto d1 = clock_t::now();
+        auto d1 = bench_clock::now();
+
         br.dp_ns += std::chrono::duration_cast<std::chrono::nanoseconds>(d1 - d0).count();
         if (sdp.found) br.dp_found++; else br.dp_nosol++;
 
-        auto b0 = clock_t::now();
+        auto b0 = bench_clock::now();
         Solution sbt = bt.solve(a, target, timeout_ms);
-        auto b1 = clock_t::now();
+        auto b1 = bench_clock::now();
         br.bt_ns += std::chrono::duration_cast<std::chrono::nanoseconds>(b1 - b0).count();
         if (sbt.timed_out) br.bt_timeouts++;
         if (sbt.found) br.bt_found++; else br.bt_nosol++;
